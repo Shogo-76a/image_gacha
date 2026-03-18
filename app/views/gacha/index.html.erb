@@ -1,0 +1,46 @@
+<!-- app/views/gacha/index.html.erb -->
+<div class="gacha-container" style="text-align: center; padding: 50px;">   <!--'大枠の区画を設定。区画のスタイルを指定'-->
+  <h1>イメージガチャ</h1>
+  
+  <div class="image-wrapper" style="margin: 30px 0;">   <!--'イメージ表示の区画を設定'-->
+    <img id="gacha-image"   
+         src="https://picsum.photos/800/500" 
+         alt="ランダム画像"  
+         style="max-width: 600px; border: 3px solid #333; border-radius: 10px;">
+  </div>
+  
+  <button id="gacha-button" class="btn btn-primary" style="padding: 15px 30px; font-size: 18px;"> <!--'ボタン設定/配置'-->
+    ガチャを回す！
+  </button>
+  
+  <p id="loading" style="display: none; margin-top: 20px;">画像を読み込み中...</p>  <!--'画像読み込み中に表示するテキスト'-->
+</div>
+
+<script><!--'JavaScript。上記で設定した要素を動的に表示する処理行う。'-->
+  document.addEventListener('DOMContentLoaded', function() { // 「HTMLの読み込みが完了してから、JavaScriptの処理を実行する」 ための宣言
+    const gachaButton = document.getElementById('gacha-button'); //htmlの要素を各IDから取得。"ボタン"要素を取得。
+    const gachaImage = document.getElementById('gacha-image'); // "イメージ"要素を取得。
+    const loading = document.getElementById('loading');  // "ローディング用テキスト"要素を取得。
+    
+    gachaButton.addEventListener('click', function() { //"ボタン"がクリックされた時の処理設定。
+      // ローディング表示
+      loading.style.display = 'block'; // loading を画面に表示させるコード。非表示は 'none'
+      gachaButton.disabled = true;  // "ボタン" を読み込み中、非アクティブにする。
+      
+      // キャッシュによって(更新後も同じ画像が再表示される)を回避するためにタイムスタンプをrandomの値に使う
+      const timestamp = new Date().getTime();
+      const newImageUrl = `https://picsum.photos/800/500?random=${timestamp}`; //新しい画像を取得。先に定義した timestamp変数によってurlを別物にできる。※同じurlでは画像が変わらない。
+      
+      // 画像の読み込みを待つ
+      const tempImage = new Image(); //空のImageオブジェクトを作る。Imageはブラウザが標準で提供しているJavaScriptのクラス。正式には HTMLImageElement。
+
+      tempImage.onload = function() { // .onload によって画像のロードが完了した時に処理が実行される。こうすることで、ロード時に画面が空白になることを防ぐ。
+        gachaImage.src = newImageUrl; // 表示を切り替える。トリガーのtempImage.src に新規画像のロードが完了すると同時に本当の画像用変数 gachaImage.src にも新規画像が割り当てられる。これでシームレスに画像を切り替えれる。
+        loading.style.display = 'none'; //loading テキストを非表示にする。
+        gachaButton.disabled = false; // "ボタン" をアクティブに戻す。
+      };
+
+      tempImage.src = newImageUrl;// 上記の処理開始のトリガー 兼 バックグラウンドで画像を読み込む処理。
+    });
+  });
+</script>
