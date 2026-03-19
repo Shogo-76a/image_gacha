@@ -1,17 +1,30 @@
 <!-- app/views/gacha/index.html.erb -->
-<div class="gacha-container" style="text-align: center; padding: 50px;">   <!--'大枠の区画を設定。区画のスタイルを指定'-->
+<div class="gacha-container" style="text-align: center; padding: 10px;">   <!--'大枠の区画を設定。区画のスタイルを指定'-->
   <h1>イメージガチャ</h1>
-  
-  <div class="image-wrapper" style="margin: 30px 0;">   <!--'イメージ表示の区画を設定'-->
+  <div class="image-button-wrapper" style="text-align: center; ">
+    <div class="image-wrapper" style="padding: 0px;">   <!--'イメージ表示の区画を設定'-->
     <img id="gacha-image"   
-         src="https://picsum.photos/800/500" 
-         alt="ランダム画像"  
-         style="max-width: 600px; border: 3px solid #333; border-radius: 10px;">
+        src="https://picsum.photos/800/500" 
+        alt="ランダム画像"  
+        style="max-width: 600px; border: 3px solid #333; border-radius: 10px;">
+    </div>
+
+
+    <div style="display: flex; justify-content: center; padding: 5px 10px;">
+      <div style="position: relative; left: 15px; color: gray; float: center; padding: 20px 10px; font-size: 50px; border-radius: 10px">
+        0000
+      </div>
+      <button id="reset-button" style="position: relative; left: 15px; top: -30px; align-self: end; font-size: 18px; border-radius: 10px;"> <!--'ボタン設定/配置'-->
+        ✖
+      </button>
+    </div>
+    
+
+
+    <button id="gacha-button" class="btn btn-primary" style="float: center; padding: 15px 30px; font-size: 18px; border-radius: 10px;"> <!--'ボタン設定/配置'-->
+      ガチャを回す！
+    </button>
   </div>
-  
-  <button id="gacha-button" class="btn btn-primary" style="padding: 15px 30px; font-size: 18px;"> <!--'ボタン設定/配置'-->
-    ガチャを回す！
-  </button>
   
   <p id="loading" style="display: none; margin-top: 20px;">画像を読み込み中...</p>  <!--'画像読み込み中に表示するテキスト'-->
 </div>
