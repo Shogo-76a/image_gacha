@@ -79,9 +79,13 @@ RSpec.configure do |config|
   # #----- 追加で記述 -----##
   config.before(:each, type: :system) do
     driven_by :remote_chrome
-    Capybara.server_host = IPSocket.getaddress(Socket.gethostname)
-    Capybara.server_port = 4444
-    Capybara.app_host = "http://#{Capybara.server_host}:#{Capybara.server_port}"
+    
+    # Docker環境用の設定
+    Capybara.server_host = '0.0.0.0'  # ← 修正
+    Capybara.server_port = 3001
+
+    # webコンテナのサービス名を使用
+    Capybara.app_host = "http://web:#{Capybara.server_port}"  # ← 修正
     Capybara.ignore_hidden_elements = false
   end
 end
