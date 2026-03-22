@@ -79,7 +79,7 @@ RSpec.configure do |config|
   # #----- 追加で記述 -----##
   config.before(:each, type: :system) do
     driven_by :remote_chrome
-    
+
     # Docker環境用の設定
     Capybara.server_host = '0.0.0.0'  # ← 修正
     Capybara.server_port = 3001
