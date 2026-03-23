@@ -1,24 +1,4 @@
-# README
+ランダムガチャ
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
-
-Things you may want to cover:
-
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+ランダムに画像を表示するアプリ。
+ガチャを回す感覚で1回ずつ表示を切り替えます。
