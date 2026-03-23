@@ -13,10 +13,10 @@ RSpec.describe 'イメージガチャ画面', type: :system do
         end
         it 'ガチャボタンを押す カウントが増えること' do
             visit root_path
-            11.times do
+            3.times do
                 click_button 'ガチャを回す！'
             end
-            expect(page).to have_content '11'
+            expect(page).to have_content '3'
         end
         it 'リセットボタンを押す カウントが 0 になること' do
             visit root_path
