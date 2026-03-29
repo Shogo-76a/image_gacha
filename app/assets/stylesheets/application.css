@@ -13,3 +13,35 @@
  *= require_tree .
  *= require_self
  */
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    
+}
+
+.footer {
+    background-color: #97a295;
+    margin-top: 80px;    
+    display: block;
+    flex: 1;
+}
+.footer-text{
+    color: #ecf0f1;           
+    
+    margin-bottom: auto;        
+    text-align: center;
+    
+
+    a {
+        color: #7ff9ff;
+        text-decoration: none;
+        &:hover {
+        text-decoration: underline;
+        }
+    }
+}
