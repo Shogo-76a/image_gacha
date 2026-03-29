@@ -1,87 +1,39 @@
 <% content_for(:title, 'イメージガチャ') %>
-<!-- app/views/gacha/index.html.erb -->
-<div class="gacha-container" style="text-align: center; padding: 10px;">   <!--'大枠の区画を設定。区画のスタイルを指定'-->
+
+<div class="gacha-container">
   <h1>イメージガチャ</h1>
-  <div class="image-button-wrapper" style="text-align: center; ">
-    <div class="image-wrapper" style="padding: 0px;">   <!--'イメージ表示の区画を設定'-->
-    <img id="gacha-image"   
-        src="https://picsum.photos/800/500" 
-        alt="ランダム画像"  
-        style="max-width: 600px; border: 3px solid #333; border-radius: 10px;">
+
+  <div class="image-button-wrapper">
+    <!-- Image Display Section -->
+    <div class="image-wrapper">
+      <img
+        id="gacha-image"
+        src="https://picsum.photos/800/500"
+        alt="ランダム画像"
+        class="gacha-image">
     </div>
 
-
-    <div style="display: flex; justify-content: center; padding: 5px 10px;">
-      <div style="position: relative; left: 15px; color: gray; float: center; padding: 20px 10px; font-size: 50px; border-radius: 10px">
-        <span id="counter">0</span>
+    <!-- Counter & Reset Section -->
+    <div class="counter-section">
+      <div class="counter-display">
+        <span id="counter" class="counter-value">0</span>
       </div>
-      <button id="reset-button" style="position: relative; left: 15px; top: -30px; align-self: end; font-size: 18px; border-radius: 10px;"> <!--'ボタン設定/配置'-->
+      <button
+        id="reset-button"
+        class="reset-button"
+        aria-label="カウンターをリセット">
         ✖
       </button>
     </div>
-    
 
-
-    <button id="gacha-button" class="btn btn-primary" style="float: center; padding: 15px 30px; font-size: 18px; border-radius: 10px;"> <!--'ボタン設定/配置'-->
+    <!-- Gacha Button -->
+    <button
+      id="gacha-button"
+      class="btn btn-primary gacha-button">
       ガチャを回す！
     </button>
   </div>
-  
-  <p id="loading" style="display: none; margin-top: 20px;">画像を読み込み中...</p>  <!--'画像読み込み中に表示するテキスト'-->
+
+  <!-- Loading Indicator -->
+  <p id="loading" class="loading-text">画像を読み込み中...</p>
 </div>
-
-<script><!--'JavaScript。上記で設定した要素を動的に表示する処理行う。'-->
-  document.addEventListener('DOMContentLoaded', function() { // 「HTMLの読み込みが完了してから、JavaScriptの処理を実行する」 ための宣言
-    const gachaButton = document.getElementById('gacha-button'); //htmlの要素を各IDから取得。"ボタン"要素を取得。
-    const gachaImage = document.getElementById('gacha-image'); // "イメージ"要素を取得。
-    const loading = document.getElementById('loading'); // "ローディング用テキスト"要素を取得。
-
-    const counts = document.getElementById('counter'); // "カウンター"要素を取得。
-    const resetButton = document.getElementById('reset-button'); // "リセットボタン"要素を取得。
-
-    
-    if (!localStorage.getItem("counter")) { //ローカルストレージに カウントの記録が あれば画面へ反映する。
-      populateStorage();
-    } else {
-      setCount();
-    } 
-    function populateStorage() { //ローカルストレージに カウンター数 を送信する関数。
-      localStorage.setItem("counter", document.getElementById('counter').innerHTML);
-      setCount();
-    };
-    function setCount() { //カウンター表示に ローカルストレージのカウント数 を入力。
-      document.getElementById('counter').innerHTML = localStorage.counter;
-    };
-
-
-    gachaButton.addEventListener('click', function() { //"ボタン"がクリックされた時の処理設定。
-      // ローディング表示
-      loading.style.display = 'block'; // loading を画面に表示させるコード。非表示は 'none'
-      gachaButton.disabled = true;  // "ボタン" を読み込み中、非アクティブにする。
-      
-      // キャッシュによって(更新後も同じ画像が再表示される)を回避するためにタイムスタンプをrandomの値に使う
-      const timestamp = new Date().getTime();
-      const newImageUrl = `https://picsum.photos/800/500?random=${timestamp}`; //新しい画像を取得。先に定義した timestamp変数によってurlを別物にできる。※同じurlでは画像が変わらない。
-      
-      // 画像の読み込みを待つ
-      const tempImage = new Image(); //空のImageオブジェクトを作る。Imageはブラウザが標準で提供しているJavaScriptのクラス。正式には HTMLImageElement。
-
-      tempImage.onload = function() { // .onload によって画像のロードが完了した時に処理が実行される。こうすることで、ロード時に画面が空白になることを防ぐ。
-        gachaImage.src = newImageUrl; // 表示を切り替える。トリガーのtempImage.src に新規画像のロードが完了すると同時に本当の画像用変数 gachaImage.src にも新規画像が割り当てられる。これでシームレスに画像を切り替えれる。
-        loading.style.display = 'none'; //loading テキストを非表示にする。
-        gachaButton.disabled = false; // "ボタン" をアクティブに戻す。
-      };
-      tempImage.src = newImageUrl;// 上記の処理開始のトリガー 兼 バックグラウンドで画像を読み込む処理。
-
-
-      counts.innerHTML++ //カウント数を追加。
-      populateStorage(); //カウント数をローカルストレージへ記録する。
-    });
-
-    resetButton.addEventListener('click', function() { //"リセットボタン"がクリックされた時の処理設定。
-      localStorage.counter = 0
-      counts.innerHTML = localStorage.counter
-    });
-
-  });
-</script>
