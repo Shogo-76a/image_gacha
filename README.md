@@ -49,6 +49,6 @@
 
 ## 📄 ライセンス
 
-このプロジェクトはMITライセンスの下で公開されています。
+このプロジェクトは[MITライセンス](https://github.com/DMarby/picsum-photos/blob/main/LICENSE.md)の下で公開されています。
 
 ---
