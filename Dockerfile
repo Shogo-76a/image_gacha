@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM ruby:3.4
+FROM ruby:3.3
 ENV APP /app
 ENV LANG C.UTF-8
 ENV TZ Asia/Tokyo
