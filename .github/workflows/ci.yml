@@ -69,6 +69,18 @@ jobs:
           bundler-cache: true
 
       #データベースを使っていないので、DB用テストは省略。
+      
+      - name: Setup test database
+        env:
+          RAILS_ENV: test
+          DATABASE_URL: mysql2://root:@localhost:3306/app_test
+        run: bundle exec rails db:setup
+
+      - name: Run RSpec tests
+        env:
+          RAILS_ENV: test
+          DATABASE_URL: mysql2://root:@localhost:3306/app_test
+        run: bundle exec rspec
 
       - name: Run system tests
         env:
