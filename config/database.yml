@@ -28,6 +28,8 @@ test:
   <<: *default
   database: app_test
 
+
+
 # As with config/credentials.yml, you never want to store sensitive information,
 # like your database password, in your source code. If your source code is
 # ever seen by anyone, they now have access to your database.
@@ -50,6 +52,10 @@ test:
 #
 production:
   <<: *default
-  database: app_production
-  username: app
-  password: <%= ENV["APP_DATABASE_PASSWORD"] %>
+  database: defaultdb # AivenのデフォルトDB名
+  username: <%= ENV['DB_USER'] %>
+  password: <%= ENV['DB_PASSWORD'] %>
+  host:     <%= ENV['DB_HOST'] %>
+  port: <%= ENV['DB_PORT'] %>
+  sslca: /etc/ssl/certs/ca-certificates.crt
+  sslverify: false
