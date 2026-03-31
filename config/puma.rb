@@ -4,7 +4,10 @@
 
 # Puma starts a configurable number of processes (workers) and each process
 # serves each request in a thread from an internal thread pool.
-#
+
+# Renderからの忠告に従って、設定を変更。"Consider running Puma in single-mode (workers = 0) in order to reduce memory overhead."
+workers 0
+
 # The ideal number of threads per worker depends both on how much time the
 # application spends waiting for IO operations and on how much you wish to
 # to prioritize throughput over latency.
