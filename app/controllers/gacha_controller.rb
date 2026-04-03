@@ -1,5 +1,6 @@
 class GachaController < ApplicationController
+  def top 
+  end
   def index
-    # 初回表示用
   end
 end
