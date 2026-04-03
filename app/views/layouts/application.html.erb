@@ -20,14 +20,9 @@
   </head>
 
   <body class="body">
+    <%= render 'layouts/header' %>
     <%= yield %>
+    <%= render 'layouts/footer'%>
   </body>
-  <footer class="footer">
-    <div class="footer-text">
-      
-      写真： <%= link_to "Unsplash", "https://unsplash.com/ja" %>
-      <br>画像API： <%= link_to "Lorem Picsum", "https://picsum.photos/" %>
-      <br><%= link_to "ライセンス", "/LICENSE.md" %>
-    </div>
-  </footer>
+  
 </html>

@@ -1,3 +1,8 @@
+if (window.location.pathname === '/') {
+    document.querySelector('header').style.display = 'none';
+    document.querySelector('footer').style.display = 'none';
+}
+
 //トップページ
 if (window.location.pathname == '/'){
   // Wrap everything in DOMContentLoaded to ensure DOM is fully loaded
