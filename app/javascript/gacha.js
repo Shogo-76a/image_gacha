@@ -1,6 +1,26 @@
-// Wrap everything in DOMContentLoaded to ensure DOM is fully loaded
-document.addEventListener('DOMContentLoaded', function() {
-  // DOM Elements
+//トップページ
+if (window.location.pathname == '/'){
+  // Wrap everything in DOMContentLoaded to ensure DOM is fully loaded
+  document.addEventListener('DOMContentLoaded', function() {
+    // DOM Elements
+    const topGachaButton = document.getElementById('top-gacha-button');
+
+    // Event Listener
+    topGachaButton.addEventListener('click', switchToGachaIndex);
+
+    // switch to Index page
+    function switchToGachaIndex(){
+      window.location.href = '/gacha/index';
+    }
+  });
+}
+
+
+//ガチャページ
+if (window.location.pathname == '/gacha/index'){
+  // Wrap everything in DOMContentLoaded to ensure DOM is fully loaded
+  document.addEventListener('DOMContentLoaded', function() {
+    // DOM Elements
   const gachaButton = document.getElementById('gacha-button');
   const gachaImage = document.getElementById('gacha-image');
   const loading = document.getElementById('loading');
@@ -8,10 +28,12 @@ document.addEventListener('DOMContentLoaded', function() {
   const resetButton = document.getElementById('reset-button');
 
   // Safety check - ensure all elements exist
-  if (!gachaButton || !gachaImage || !counter || !resetButton) {
-    console.error('Required DOM elements not found');
-    return;
-  }
+    
+    if (!gachaButton || !gachaImage || !counter || !resetButton) {
+      console.error('Required DOM elements not found');
+      return;
+    }
+
 
   // Initialize counter from localStorage
   initializeCounter();
@@ -86,3 +108,4 @@ document.addEventListener('DOMContentLoaded', function() {
     setCounterDisplay();
   }
 });
+}
