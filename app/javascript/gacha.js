@@ -1,3 +1,4 @@
+//トップページでは ヘッダーとフッターを非表示
 if (window.location.pathname === '/') {
     document.querySelector('header').style.display = 'none';
     document.querySelector('footer').style.display = 'none';
