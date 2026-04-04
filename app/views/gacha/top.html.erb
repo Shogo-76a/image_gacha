@@ -1,14 +1,24 @@
 <% content_for(:title, 'イメージガチャ') %>
 
-<div class="flex h-screen w-screen items-center justify-center brightness-100 bg-[url(https://picsum.photos/id/944/1280/600?blur=5)] bg-cover bg-no-repeat bg-center">
+<div class="flex h-screen w-screen 
+            items-center justify-center 
+            brightness-100 
+            bg-[url(https://picsum.photos/id/944/1280/600?blur=5)] bg-cover bg-no-repeat bg-center">
   <div class="flex flex-col items-center -mt-24 space-y-20">
-    <h1 class="cursor-default flex flex-col text-center text-9xl font-bold text-green-100 ">
+    <h1 class="cursor-default 
+              flex flex-col 
+              text-center text-9xl font-bold text-green-100 ">
       <span>イメージ</span>
       <span>ガチャ</span>
     </h1>
     <button 
       id="top-gacha-button"
-      class="cursor-pointer rounded-full bg-green-100 px-9 py-3 text-1xl font-black text-black mix-blend-screen animate-pulse hover:animate-none hover:opacity-25 transition">
+      class="cursor-pointer 
+            rounded-full bg-green-100 px-9 py-3 
+            text-1xl font-black text-black mix-blend-screen 
+            animate-pulse 
+            transition
+            hover:animate-none hover:opacity-25 ">
       ガチャをまわす！
     </button>
   </div>
