@@ -1,43 +1,48 @@
 <% content_for(:title, 'イメージガチャ') %>
 
-<div class="flex
+<div class="flex flex-col min-h-screen
             items-center justify-center 
             bg-green-50">
 
-  <div class="flex flex-col items-center space-y-4 
-              text-green-950">
-    <!-- Image Display Section -->
-    <div class="relative min-w-[800px] aspect-[8/5] bg-gray-100 overflow-hidden">
-      <img
-        id="gacha-image"
-        src="https://picsum.photos/800/500"
-        alt="ランダムイメージ"
-        class="absolute inset-0 w-full h-full object-cover">
+  <main class="flex-grow">
+    <div class="flex flex-col items-center space-y-4 
+                text-green-50">
       
-      <!-- Loading Indicator -->
-      <p id="loading" class="absolute inset-0 flex items-center justify-center bg-black/20 text-white font-bold">ﾛｰﾃﾞｨﾝｸﾞ...</p>
-    </div>
+      <!-- Image Display Section -->
+      <div class="flex-grow relative min-w-[800px] aspect-[8/5] bg-gray-100 overflow-hidden">
+        <img
+          id="gacha-image"
+          src="https://picsum.photos/800/500"
+          alt="ランダムイメージ"
+          class="absolute inset-0 w-full h-full object-cover">
+        
+        <!-- Loading Indicator -->
+        <p id="loading" class="hidden absolute inset-0 flex items-center justify-center bg-black/20 text-white font-bold">ﾛｰﾃﾞｨﾝｸﾞ...</p>
+      </div>
 
-    <!-- Counter & Reset Section -->
-    <div class="counter-section">
-      <div class="counter-display">
-        <span id="counter" class="cursor-default text-7xl text-gray-500">0</span>
+      <!-- Counter Section -->
+      <div class="counter-section">
+        <div class="counter-display">
+          <span id="counter" class="cursor-default text-6xl text-gray-500">0</span>
+        </div>
+      </div>
+
+      <!-- Gacha & Reset Button -->
+      <div>
+        <button
+          id="reset-button"
+          class="cursor-pointer 
+                rounded-md bg-mist-500 px-5 py-3"
+          aria-label="カウンターリセット">
+          X
+        </button>
+        <button
+          id="gacha-button"
+          class="cursor-pointer
+                rounded-md bg-mist-500 px-5 py-3">
+          ガチャをまわす！
+        </button>
       </div>
     </div>
-    <!-- Gacha Button -->
-    <button
-      id="reset-button"
-       class="cursor-pointer"
-      aria-label="カウンターをリセット">
-      X
-    </button>
-    <button
-      id="gacha-button"
-      class="cursor-pointer">
-      ガチャをまわす！
-    </button>
-
-  </div>
-
-
+  </main>
 </div>
