@@ -1,37 +1,42 @@
 <% content_for(:title, 'イメージガチャ') %>
 
-<div class="gacha-container">
+<div class="flex
+            items-center justify-center 
+            bg-green-50">
 
-  <div class="image-button-wrapper">
+  <div class="flex flex-col items-center space-y-4 
+              text-green-950">
     <!-- Image Display Section -->
-    <div class="image-wrapper">
+    <div class="relative min-w-[800px] aspect-[8/5] bg-gray-100 overflow-hidden">
       <img
         id="gacha-image"
         src="https://picsum.photos/800/500"
         alt="ランダムイメージ"
-        class="gacha-image">
+        class="absolute inset-0 w-full h-full object-cover">
+      
+      <!-- Loading Indicator -->
+      <p id="loading" class="absolute inset-0 flex items-center justify-center bg-black/20 text-white font-bold">ﾛｰﾃﾞｨﾝｸﾞ...</p>
     </div>
 
     <!-- Counter & Reset Section -->
     <div class="counter-section">
       <div class="counter-display">
-        <span id="counter" class="counter-value">0</span>
+        <span id="counter" class="cursor-default text-7xl text-gray-500">0</span>
       </div>
     </div>
     <!-- Gacha Button -->
     <button
       id="reset-button"
-       class="reset-button"
+       class="cursor-pointer"
       aria-label="カウンターをリセット">
-      ✖
+      X
     </button>
     <button
       id="gacha-button"
-      class="">
+      class="cursor-pointer">
       ガチャをまわす！
     </button>
-    <!-- Loading Indicator -->
-    <p id="loading" class="loading-text">ﾛｰﾃﾞｨﾝｸﾞ...</p>
+
   </div>
 
 

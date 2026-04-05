@@ -32,7 +32,7 @@ if (window.location.pathname == '/gacha/index'){
   const loading = document.getElementById('loading');
   const counter = document.getElementById('counter');
   const resetButton = document.getElementById('reset-button');
-
+  const headerTitle = document.getElementById('header-title')
   // Safety check - ensure all elements exist
     
     if (!gachaButton || !gachaImage || !counter || !resetButton) {
@@ -45,6 +45,7 @@ if (window.location.pathname == '/gacha/index'){
   initializeCounter();
 
   // Event Listeners
+  headerTitle.addEventListener('click', switchToTop);
   gachaButton.addEventListener('click', handleGachaClick);
   resetButton.addEventListener('click', handleReset);
 
@@ -78,7 +79,7 @@ if (window.location.pathname == '/gacha/index'){
    * Handle gacha button click - load and display new image
    */
   function handleGachaClick() {
-    loading.style.display = 'block';
+    loading.style.display = 'flex';
     gachaButton.disabled = true;
 
     const timestamp = new Date().getTime();
@@ -113,5 +114,11 @@ if (window.location.pathname == '/gacha/index'){
     localStorage.setItem('counter', '0');
     setCounterDisplay();
   }
+
+  // switch to Top page
+  function switchToTop(){
+    window.location.href = '/';
+  }
+
 });
 }
