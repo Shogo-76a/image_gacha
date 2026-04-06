@@ -1,5 +1,5 @@
 class GachaController < ApplicationController
-  def top 
+  def top
   end
   def index
   end
