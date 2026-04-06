@@ -33,6 +33,16 @@ if (window.location.pathname == '/gacha/index'){
   const counter = document.getElementById('counter');
   const resetButton = document.getElementById('reset-button');
   const headerTitle = document.getElementById('header-title')
+
+  /**
+   * When the gacha page is loaded - add +1 to the count
+   */
+  window.onload = function() {
+      counter.innerHTML = parseInt(counter.innerHTML) + 1;
+      populateStorage();
+  };
+  
+
   // Safety check - ensure all elements exist
     
     if (!gachaButton || !gachaImage || !counter || !resetButton) {
