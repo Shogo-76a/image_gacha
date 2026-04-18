@@ -34,7 +34,7 @@ gem "bootsnap", require: false
   # gem "image_processing", "~> 1.2"
 
   # Down grade from the latest version just for current Render environment
-  gem "concurrent-ruby", "1.3.4"
+  gem "concurrent-ruby", "1.3.6"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
